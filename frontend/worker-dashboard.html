@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Worker Dashboard — JanSetu</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="dashboard-sidebar">
+        <div class="sidebar-header">
+          <a href="/index.html" class="sidebar-brand">
+            <span class="brand-emblem" style="background:var(--teal);" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 18h18" />
+                <path d="M4 18C6.5 10 17.5 10 20 18" />
+                <path d="M8 14v4M12 12v6M16 14v4" />
+              </svg>
+            </span>
+            <span class="sidebar-brand-text">JanSetu</span>
+          </a>
+          <button type="button" class="sidebar-toggle" id="sidebar-collapse-btn" aria-label="Collapse sidebar">
+            &#9776;
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Worker navigation">
+          <button type="button" class="sidebar-link active" data-view="assignments">
+            <span aria-hidden="true">&#9776;</span>
+            <span class="nav-label">Assigned Work</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="active-work">
+            <span aria-hidden="true">&#9881;</span>
+            <span class="nav-label">Active &amp; In Progress</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="accountability">
+            <span aria-hidden="true">!</span>
+            <span class="nav-label">Overdue &amp; Accountability</span>
+            <span class="sidebar-count" id="nav-overdue-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="completed">
+            <span aria-hidden="true">&#10003;</span>
+            <span class="nav-label">Completed &amp; Verified</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar" id="user-avatar">FW</div>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" id="user-name">Loading...</div>
+              <div class="sidebar-user-role" id="user-dept">Field Worker</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn" style="width:100%;">
+            <span class="nav-label">Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="mobile-sidebar-btn" id="mobile-sidebar-btn" aria-label="Open menu">&#9776;</button>
+            <div class="topbar-breadcrumb">JanSetu / Field Worker / <strong id="topbar-section-name">Assigned Work</strong></div>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="btn btn-outline btn-sm" id="refresh-worker-btn">Refresh</button>
+            <button type="button" class="notif-trigger" id="notif-trigger-btn">
+              <span>Notifications</span>
+              <span class="notif-count-num" id="notif-unread-count">0</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <!-- WORKER KPI STATS -->
+          <section class="kpi-grid" aria-label="Field worker metrics">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Assignments</div>
+              <div class="kpi-value" id="wk-total">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">New Assignments</div>
+              <div class="kpi-value warning" id="wk-new">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Accepted</div>
+              <div class="kpi-value active" id="wk-accepted">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">In Progress</div>
+              <div class="kpi-value active" id="wk-inprogress">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Completed / Verified</div>
+              <div class="kpi-value resolved" id="wk-completed">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Overdue</div>
+              <div class="kpi-value overdue" id="wk-overdue">0</div>
+            </div>
+          </section>
+
+          <!-- VIEW 1: ALL ASSIGNED WORK -->
+          <section class="view-panel active" id="view-assignments">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h1 class="panel-title">Assigned Field Work</h1>
+                  <p class="page-title-sub">Review new dispatches, accept atomically with a target completion deadline, and track countdown timers.</p>
+                </div>
+                <select class="form-control" id="worker-status-filter" style="width:auto;min-width:170px;">
+                  <option value="ALL">All Assignments</option>
+                  <option value="ASSIGNED">New (Awaiting Acceptance)</option>
+                  <option value="ACCEPTED">Accepted</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="OVERDUE">Overdue</option>
+                  <option value="COMPLETED">Awaiting Verification</option>
+                  <option value="RESOLVED">Resolved</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Complaint &amp; Location</th>
+                      <th>Category / Priority</th>
+                      <th>Assigned Date</th>
+                      <th>Status</th>
+                      <th>Deadline &amp; Timer</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="worker-assignments-tbody">
+                    <tr><td colspan="7" class="empty-state">Loading assignments...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: ACTIVE & IN PROGRESS -->
+          <section class="view-panel" id="view-active-work">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Active &amp; In-Progress Field Execution</h2>
+                  <p class="page-title-sub">Start accepted jobs, upload site progress photos, revise upcoming deadlines, or submit final resolution reports.</p>
+                </div>
+              </div>
+              <div id="worker-active-list"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: JANSETU WORKER ACCOUNTABILITY SYSTEM -->
+          <section class="view-panel" id="view-accountability">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="section-kicker">JanSetu — Worker Accountability System</div>
+                  <h2 class="panel-title" style="margin-top:4px;">Overdue Assignments &amp; Explanation Portal</h2>
+                  <p class="page-title-sub">
+                    An overdue status does not automatically finalize a penalty. Submit your explanation, upload supporting
+                    evidence (material shortage, weather, emergency, site access), and request a justified extension for administrator review.
+                  </p>
+                </div>
+              </div>
+              <div id="worker-penalties-list"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: COMPLETED & VERIFIED -->
+          <section class="view-panel" id="view-completed">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Completed &amp; Verified Assignments</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Title</th>
+                      <th>Completed On</th>
+                      <th>Verification Status</th>
+                      <th>Resolution Report</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="worker-completed-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ACTION / DETAIL MODAL -->
+    <div class="modal-backdrop" id="worker-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="worker-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="panel-title" id="worker-modal-title">Assignment Action</h2>
+          <button type="button" class="modal-close" id="worker-modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="worker-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS DRAWER -->
+    <div class="drawer-backdrop" id="notif-drawer-backdrop">
+      <div class="drawer-panel">
+        <div class="modal-header">
+          <h2 class="panel-title">Notifications</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-ghost btn-sm" id="notif-mark-all-btn">Mark all read</button>
+            <button type="button" class="modal-close" id="notif-close-btn" aria-label="Close notifications">&times;</button>
+          </div>
+        </div>
+        <div class="drawer-body" id="notif-list"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/worker.js"></script>
+  </body>
+</html>

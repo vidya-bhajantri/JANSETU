@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — JanSetu Civic Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="auth-layout">
+      <aside class="auth-aside">
+        <div>
+          <a href="/index.html" class="brand-wordmark" style="color:var(--white);">
+            <span class="brand-emblem" style="background:var(--blue);" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 18h18" />
+                <path d="M4 18C6.5 10 17.5 10 20 18" />
+                <path d="M8 14v4M12 12v6M16 14v4" />
+              </svg>
+            </span>
+            <span>JanSetu</span>
+          </a>
+
+          <div style="margin-top:48px;">
+            <div class="section-kicker" style="color:#5EEAD4;">Role-Based Civic Access</div>
+            <h1 style="margin-top:10px;font-size:2rem;">Unified Sign-In for Citizens, Administrators &amp; Field Workers</h1>
+            <p style="margin-top:16px;max-width:44ch;">
+              Your authenticated role routes you automatically to your dedicated workspace with protected
+              server-side permissions and real-time complaint notifications.
+            </p>
+          </div>
+
+          <div style="margin-top:36px;display:flex;flex-direction:column;gap:14px;font-size:0.9rem;color:rgba(255,255,255,0.82);">
+            <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.14);">
+              <strong style="color:#FFFFFF;">Citizens:</strong> Register complaints with photos, monitor 7-step progress, and inspect verified resolution reports.
+            </div>
+            <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.14);">
+              <strong style="color:#FFFFFF;">Administrators:</strong> Review &amp; assign cases, monitor UTC overdue alerts, manage field workers, and review accountability cases.
+            </div>
+            <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.14);">
+              <strong style="color:#FFFFFF;">Field Workers:</strong> Atomically accept assignments, commit completion deadlines, log field progress, and submit accountability explanations.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;font-size:0.8125rem;color:rgba(255,255,255,0.6);">
+          <a href="/index.html" style="text-decoration:underline;color:rgba(255,255,255,0.85);">&larr; Return to JanSetu Homepage</a>
+        </div>
+      </aside>
+
+      <main class="auth-main">
+        <div style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:20px;">
+          <!-- Standard Role-Based Login Card -->
+          <div class="auth-card">
+            <h2>Sign in to JanSetu</h2>
+            <p class="auth-subtitle">Enter your registered email and password to continue.</p>
+
+            <div id="login-alert" style="display:none;"></div>
+
+            <form id="login-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="login-email">Email Address</label>
+                <input
+                  class="form-control"
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  placeholder="name@example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="login-password">Password</label>
+                <div class="password-wrap">
+                  <input
+                    class="form-control"
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    placeholder="Enter your password"
+                  />
+                  <button type="button" class="password-toggle" data-toggle-password="login-password" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;" id="login-submit-btn">
+                Sign In
+              </button>
+            </form>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:0.875rem;color:var(--ink-secondary);text-align:center;">
+              New citizen on JanSetu?
+              <a href="/register.html" style="color:var(--blue);font-weight:600;">Create a Citizen Account</a>
+            </div>
+          </div>
+
+          <!-- First-Run Administrator Claim Form (Shown ONLY if no Admin exists yet & env ADMIN_PASSWORD is unset) -->
+          <div class="auth-card" id="admin-bootstrap-card" style="display:none;border-color:var(--teal);">
+            <div class="section-kicker" style="margin-bottom:4px;">First-Time Deployment Setup</div>
+            <h2 style="font-size:1.25rem;">Initialize Administrator Account</h2>
+            <p class="auth-subtitle" style="margin-bottom:16px;">
+              No Administrator account exists in this MongoDB database yet. Set up the primary Municipal
+              Administrator below to unlock Admin Control and Field Worker provisioning. This one-time setup
+              locks automatically once claimed.
+            </p>
+
+            <div id="bootstrap-alert" style="display:none;"></div>
+
+            <form id="bootstrap-admin-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="boot-name">Administrator Name</label>
+                <input class="form-control" id="boot-name" name="name" type="text" required minlength="2" placeholder="e.g. Dr. Rajeshwari Deshpande" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="boot-email">Administrator Email</label>
+                <input class="form-control" id="boot-email" name="email" type="email" required placeholder="admin@municipality.gov" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="boot-password">Administrator Password (min 8 chars)</label>
+                <div class="password-wrap">
+                  <input class="form-control" id="boot-password" name="password" type="password" required minlength="8" placeholder="Create a strong password" />
+                  <button type="button" class="password-toggle" data-toggle-password="boot-password" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-teal" style="width:100%;" id="boot-submit-btn">
+                Create Administrator Account &amp; Enter Dashboard
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

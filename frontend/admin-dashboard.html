@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrator Control Panel — JanSetu</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/vendor/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="dashboard-sidebar">
+        <div class="sidebar-header">
+          <a href="/index.html" class="sidebar-brand">
+            <span class="brand-emblem" style="background:var(--blue);" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 18h18" />
+                <path d="M4 18C6.5 10 17.5 10 20 18" />
+                <path d="M8 14v4M12 12v6M16 14v4" />
+              </svg>
+            </span>
+            <span class="sidebar-brand-text">JanSetu Admin</span>
+          </a>
+          <button type="button" class="sidebar-toggle" id="sidebar-collapse-btn" aria-label="Collapse sidebar">
+            &#9776;
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+          <button type="button" class="sidebar-link active" data-view="analytics">
+            <span aria-hidden="true">&#9636;</span>
+            <span class="nav-label">Reports &amp; Analytics</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="all-complaints">
+            <span aria-hidden="true">&#9776;</span>
+            <span class="nav-label">All Complaints</span>
+            <span class="sidebar-count" id="nav-all-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="pending-approval">
+            <span aria-hidden="true">&#9998;</span>
+            <span class="nav-label">Pending Approval</span>
+            <span class="sidebar-count" id="nav-pending-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="active-assignments">
+            <span aria-hidden="true">&#9881;</span>
+            <span class="nav-label">Active Assignments</span>
+            <span class="sidebar-count" id="nav-active-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="overdue-complaints">
+            <span aria-hidden="true">!</span>
+            <span class="nav-label">Overdue Complaints</span>
+            <span class="sidebar-count" id="nav-overdue-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="fine-review">
+            <span aria-hidden="true">&#9878;</span>
+            <span class="nav-label">Fine Review</span>
+            <span class="sidebar-count" id="nav-fine-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="worker-management">
+            <span aria-hidden="true">&#9787;</span>
+            <span class="nav-label">Worker Management</span>
+            <span class="sidebar-count" id="nav-worker-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar" id="user-avatar">AD</div>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" id="user-name">Loading...</div>
+              <div class="sidebar-user-role">Administrator</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn" style="width:100%;">
+            <span class="nav-label">Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="mobile-sidebar-btn" id="mobile-sidebar-btn" aria-label="Open menu">&#9776;</button>
+            <div class="topbar-breadcrumb">JanSetu / Administration / <strong id="topbar-section-name">Reports &amp; Analytics</strong></div>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="btn btn-outline btn-sm" id="run-overdue-sweep-btn">Run Overdue Check</button>
+            <button type="button" class="notif-trigger" id="notif-trigger-btn">
+              <span>Notifications</span>
+              <span class="notif-count-num" id="notif-unread-count">0</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <!-- ADMIN KPI STRIP -->
+          <section class="kpi-grid" aria-label="Administrative KPIs">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Complaints</div>
+              <div class="kpi-value" id="adm-total">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending Review / Assign</div>
+              <div class="kpi-value warning" id="adm-pending">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">In Progress</div>
+              <div class="kpi-value active" id="adm-inprogress">0</div>
+              <div class="kpi-foot" id="adm-verify-foot">0 awaiting verification</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Resolved</div>
+              <div class="kpi-value resolved" id="adm-resolved">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Overdue</div>
+              <div class="kpi-value overdue" id="adm-overdue">0</div>
+              <div class="kpi-foot" id="adm-penalty-foot">0 open fine reviews</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Workers</div>
+              <div class="kpi-value" id="adm-workers">0</div>
+            </div>
+          </section>
+
+          <!-- SECTION 1: REPORTS & ANALYTICS -->
+          <section class="view-panel active" id="view-analytics">
+            <div class="charts-grid">
+              <div class="panel" style="margin-bottom:0;">
+                <h2 class="panel-title" style="margin-bottom:14px;">Complaints by Category</h2>
+                <div class="chart-box"><canvas id="chart-category"></canvas></div>
+              </div>
+              <div class="panel" style="margin-bottom:0;">
+                <h2 class="panel-title" style="margin-bottom:14px;">Monthly Complaint Trends (UTC)</h2>
+                <div class="chart-box"><canvas id="chart-monthly"></canvas></div>
+              </div>
+              <div class="panel" style="margin-bottom:0;">
+                <h2 class="panel-title" style="margin-bottom:14px;">Status Distribution</h2>
+                <div class="chart-box"><canvas id="chart-status"></canvas></div>
+              </div>
+              <div class="panel" style="margin-bottom:0;">
+                <h2 class="panel-title" style="margin-bottom:14px;">Location-Wise Complaints (By City)</h2>
+                <div class="chart-box"><canvas id="chart-location"></canvas></div>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top:20px;">
+              <div class="panel-header">
+                <h2 class="panel-title">Worker Performance Overview</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Field Worker</th>
+                      <th>Department</th>
+                      <th class="num-col">Assigned</th>
+                      <th class="num-col">In Progress</th>
+                      <th class="num-col">Completed / Resolved</th>
+                      <th class="num-col">Overdue</th>
+                      <th class="num-col">On-Time Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-worker-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Recent Platform Activity Audit Log</h2>
+              </div>
+              <div class="timeline" id="admin-activity-feed"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: ALL COMPLAINTS -->
+          <section class="view-panel" id="view-all-complaints">
+            <div class="panel">
+              <div class="panel-header">
+                <h1 class="panel-title">All Civic Complaints</h1>
+              </div>
+
+              <form class="filter-bar" id="admin-filter-form">
+                <input type="search" class="form-control" id="f-search" placeholder="Search ID (JS-2026-...) or title" />
+                <select class="form-control" id="f-category">
+                  <option value="ALL">All Categories</option>
+                  <option value="Water Leakage">Water Leakage</option>
+                  <option value="Drainage Problems">Drainage Problems</option>
+                  <option value="Road Damage">Road Damage</option>
+                  <option value="Garbage Collection">Garbage Collection</option>
+                  <option value="Streetlight Problems">Streetlight Problems</option>
+                  <option value="Public Sanitation">Public Sanitation</option>
+                  <option value="Public Infrastructure">Public Infrastructure</option>
+                  <option value="Other Civic Issues">Other Civic Issues</option>
+                </select>
+                <select class="form-control" id="f-status">
+                  <option value="ALL">All Statuses</option>
+                  <option value="SUBMITTED">Submitted</option>
+                  <option value="UNDER_REVIEW">Under Review</option>
+                  <option value="APPROVED">Approved</option>
+                  <option value="ASSIGNED">Assigned</option>
+                  <option value="ACCEPTED">Accepted</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="OVERDUE">Overdue</option>
+                  <option value="COMPLETED">Awaiting Verification</option>
+                  <option value="RESOLVED">Resolved</option>
+                  <option value="REJECTED">Rejected</option>
+                </select>
+                <input type="text" class="form-control" id="f-location" placeholder="City / District / Location" />
+                <input type="date" class="form-control" id="f-date-from" aria-label="Date from" />
+                <input type="date" class="form-control" id="f-date-to" aria-label="Date to" />
+                <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+                <button type="button" class="btn btn-outline btn-sm" id="f-reset-btn">Reset</button>
+              </form>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Complaint &amp; Location</th>
+                      <th>Category / Priority</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th>Worker &amp; Deadline</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-all-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: PENDING APPROVAL -->
+          <section class="view-panel" id="view-pending-approval">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Pending Administrative Approval</h2>
+                  <p class="page-title-sub">Review newly registered citizen complaints, set priority (Low–Urgent), approve for dispatch, or reject with reasons.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Citizen &amp; Issue</th>
+                      <th>Category</th>
+                      <th>Location</th>
+                      <th>Submitted</th>
+                      <th>Status</th>
+                      <th>Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-pending-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: ACTIVE ASSIGNMENTS & VERIFICATION -->
+          <section class="view-panel" id="view-active-assignments">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Approved &amp; Active Field Assignments</h2>
+                  <p class="page-title-sub">Dispatch approved complaints to field workers, monitor deadlines, and verify completed work before final Resolved closure.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Issue &amp; Priority</th>
+                      <th>Status</th>
+                      <th>Assigned / Accepted Worker</th>
+                      <th>Expected Completion</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-active-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5: OVERDUE COMPLAINTS -->
+          <section class="view-panel" id="view-overdue-complaints">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Overdue Assignments Monitor</h2>
+                  <p class="page-title-sub">Automatically flagged in UTC by the Node.js background cron job whenever an accepted assignment passes its expected completion deadline.</p>
+                </div>
+                <button type="button" class="btn btn-navy btn-sm" id="overdue-check-inline-btn">Run Overdue Sweep Now</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Complaint &amp; Priority</th>
+                      <th>Responsible Worker</th>
+                      <th>Expected Deadline</th>
+                      <th>Overdue Since</th>
+                      <th>Accountability Case</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-overdue-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 6: FINE REVIEW (JANSETU – WORKER ACCOUNTABILITY SYSTEM) -->
+          <section class="view-panel" id="view-fine-review">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="section-kicker">JanSetu — Worker Accountability System</div>
+                  <h2 class="panel-title" style="margin-top:4px;">Fine &amp; Delay Accountability Review Cases</h2>
+                  <p class="page-title-sub">
+                    Only authorized administrators can finalize penalties. Review worker explanations, supporting evidence,
+                    and original deadlines before approving a fine, rejecting, requesting more explanation, granting a
+                    justified extension, or closing without a fine.
+                  </p>
+                </div>
+                <select class="form-control" id="fine-status-filter" style="width:auto;min-width:170px;">
+                  <option value="ALL">All Cases</option>
+                  <option value="OPEN">Open / Pending Decision</option>
+                  <option value="FINE_APPROVED">Fine Approved</option>
+                  <option value="FINE_REJECTED">Fine Rejected</option>
+                  <option value="EXTENSION_GRANTED">Extension Granted</option>
+                  <option value="CLOSED_NO_FINE">Closed (No Fine)</option>
+                </select>
+              </div>
+              <div id="admin-penalties-container"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 7: WORKER MANAGEMENT -->
+          <section class="view-panel" id="view-worker-management">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Provision Field Worker / Staff Account</h2>
+                  <p class="page-title-sub">Create authorized municipal Field Worker accounts (passwords hashed with bcrypt).</p>
+                </div>
+              </div>
+              <div id="create-worker-alert" style="display:none;"></div>
+              <form id="create-worker-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="w-name">Full Name</label>
+                    <input class="form-control" id="w-name" name="name" type="text" required minlength="2" placeholder="e.g. Rajesh Patil" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="w-email">Email Address</label>
+                    <input class="form-control" id="w-email" name="email" type="email" required placeholder="worker@municipality.gov" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="w-phone">Phone Number</label>
+                    <input class="form-control" id="w-phone" name="phone" type="tel" required placeholder="+91-98000-11223" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="w-dept">Department / Zone</label>
+                    <input class="form-control" id="w-dept" name="department" type="text" required placeholder="e.g. Water &amp; Drainage Engineering" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="w-password">Initial Password (min 6 chars)</label>
+                    <input class="form-control" id="w-password" name="password" type="password" required minlength="6" placeholder="Temporary password" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="w-role">Account Role</label>
+                    <select class="form-control" id="w-role" name="role">
+                      <option value="worker">Field Worker</option>
+                      <option value="admin">Administrator</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="create-worker-btn">Create Authorized Account</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Registered Field Workers &amp; Performance</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Worker Name &amp; Contact</th>
+                      <th>Department</th>
+                      <th>Account Status</th>
+                      <th class="num-col">Total</th>
+                      <th class="num-col">Active</th>
+                      <th class="num-col">Resolved</th>
+                      <th class="num-col">Overdue</th>
+                      <th class="num-col">On-Time %</th>
+                      <th class="num-col">Approved Fines</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-workers-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ADMIN ACTION / DETAILS MODAL -->
+    <div class="modal-backdrop" id="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="panel-title" id="admin-modal-title">Details</h2>
+          <button type="button" class="modal-close" id="admin-modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="admin-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS DRAWER -->
+    <div class="drawer-backdrop" id="notif-drawer-backdrop">
+      <div class="drawer-panel">
+        <div class="modal-header">
+          <h2 class="panel-title">Notifications</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-ghost btn-sm" id="notif-mark-all-btn">Mark all read</button>
+            <button type="button" class="modal-close" id="notif-close-btn" aria-label="Close notifications">&times;</button>
+          </div>
+        </div>
+        <div class="drawer-body" id="notif-list"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Registration — JanSetu</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="auth-layout">
+      <aside class="auth-aside">
+        <div>
+          <a href="/index.html" class="brand-wordmark" style="color:var(--white);">
+            <span class="brand-emblem" style="background:var(--blue);" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 18h18" />
+                <path d="M4 18C6.5 10 17.5 10 20 18" />
+                <path d="M8 14v4M12 12v6M16 14v4" />
+              </svg>
+            </span>
+            <span>JanSetu</span>
+          </a>
+
+          <div style="margin-top:48px;">
+            <div class="section-kicker" style="color:#5EEAD4;">Citizen Onboarding</div>
+            <h1 style="margin-top:10px;font-size:2rem;">Register Your Citizen Account</h1>
+            <p style="margin-top:16px;max-width:44ch;">
+              Submit civic grievances with photographic evidence, receive instant Complaint Tracking IDs,
+              and follow real-time field progress through final verification.
+            </p>
+          </div>
+
+          <div style="margin-top:32px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.16);font-size:0.875rem;color:rgba(255,255,255,0.78);">
+            Public registration creates a Citizen account only. Administrator and Field Worker accounts
+            are authorized and provisioned exclusively by Municipal Administration.
+          </div>
+        </div>
+
+        <div style="margin-top:32px;font-size:0.8125rem;color:rgba(255,255,255,0.6);">
+          <a href="/index.html" style="text-decoration:underline;color:rgba(255,255,255,0.85);">&larr; Return to JanSetu Homepage</a>
+        </div>
+      </aside>
+
+      <main class="auth-main">
+        <div class="auth-card" style="max-width:520px;">
+          <h2>Create Citizen Account</h2>
+          <p class="auth-subtitle">All fields marked below help authorities coordinate ward-level resolution.</p>
+
+          <div id="register-alert" style="display:none;"></div>
+
+          <form id="register-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="reg-name">Full Name</label>
+                <input class="form-control" id="reg-name" name="name" type="text" required minlength="2" placeholder="Enter your full name" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-email">Email Address</label>
+                <input class="form-control" id="reg-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-phone">Phone Number</label>
+                <input class="form-control" id="reg-phone" name="phone" type="tel" required placeholder="+91-98000-00000" />
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="reg-address">Residential Address / Ward</label>
+                <input class="form-control" id="reg-address" name="address" type="text" required placeholder="House/Street, Ward Number, City" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-password">Password</label>
+                <div class="password-wrap">
+                  <input class="form-control" id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Min 6 characters" />
+                  <button type="button" class="password-toggle" data-toggle-password="reg-password" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-confirm">Confirm Password</label>
+                <div class="password-wrap">
+                  <input class="form-control" id="reg-confirm" name="confirmPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="Re-enter password" />
+                  <button type="button" class="password-toggle" data-toggle-password="reg-confirm" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" id="register-submit-btn">
+              Register Citizen Account
+            </button>
+          </form>
+
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:0.875rem;color:var(--ink-secondary);text-align:center;">
+            Already have an account?
+            <a href="/login.html" style="color:var(--blue);font-weight:600;">Sign In</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

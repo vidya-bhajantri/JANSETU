@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Dashboard — JanSetu</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="dashboard-sidebar">
+        <div class="sidebar-header">
+          <a href="/index.html" class="sidebar-brand">
+            <span class="brand-emblem" style="background:var(--blue);" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 18h18" />
+                <path d="M4 18C6.5 10 17.5 10 20 18" />
+                <path d="M8 14v4M12 12v6M16 14v4" />
+              </svg>
+            </span>
+            <span class="sidebar-brand-text">JanSetu</span>
+          </a>
+          <button type="button" class="sidebar-toggle" id="sidebar-collapse-btn" aria-label="Collapse sidebar">
+            &#9776;
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Citizen navigation">
+          <button type="button" class="sidebar-link active" data-view="my-complaints">
+            <span aria-hidden="true">&#9776;</span>
+            <span class="nav-label">My Complaints</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="submit-complaint">
+            <span aria-hidden="true">+</span>
+            <span class="nav-label">Submit Complaint</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view="track-complaint">
+            <span aria-hidden="true">&#8981;</span>
+            <span class="nav-label">Track Complaint</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar" id="user-avatar">CT</div>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" id="user-name">Loading...</div>
+              <div class="sidebar-user-role">Citizen Portal</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn" style="width:100%;">
+            <span class="nav-label">Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="mobile-sidebar-btn" id="mobile-sidebar-btn" aria-label="Open menu">&#9776;</button>
+            <div class="topbar-breadcrumb">JanSetu / Citizen / <strong id="topbar-section-name">My Complaints</strong></div>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="btn btn-primary btn-sm" id="quick-new-complaint-btn">Submit Complaint</button>
+            <button type="button" class="notif-trigger" id="notif-trigger-btn">
+              <span>Notifications</span>
+              <span class="notif-count-num" id="notif-unread-count">0</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <!-- KPI STRIP -->
+          <section class="kpi-grid" aria-label="Citizen complaint summary">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Complaints</div>
+              <div class="kpi-value" id="kpi-total">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending Review / Assignment</div>
+              <div class="kpi-value warning" id="kpi-pending">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">In Progress</div>
+              <div class="kpi-value active" id="kpi-inprogress">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Resolved</div>
+              <div class="kpi-value resolved" id="kpi-resolved">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Overdue</div>
+              <div class="kpi-value overdue" id="kpi-overdue">0</div>
+            </div>
+          </section>
+
+          <!-- VIEW 1: MY COMPLAINTS -->
+          <section class="view-panel active" id="view-my-complaints">
+            <div class="panel">
+              <div class="panel-header">
+                <h1 class="panel-title">My Registered Complaints</h1>
+                <div class="filter-bar" style="margin-bottom:0;">
+                  <input type="search" class="form-control" id="citizen-search" placeholder="Search by ID, title, location..." />
+                  <select class="form-control" id="citizen-status-filter" aria-label="Filter by status">
+                    <option value="ALL">All Statuses</option>
+                    <option value="SUBMITTED">Submitted</option>
+                    <option value="UNDER_REVIEW">Under Review</option>
+                    <option value="APPROVED">Approved</option>
+                    <option value="ASSIGNED">Assigned</option>
+                    <option value="ACCEPTED">Accepted</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="OVERDUE">Overdue</option>
+                    <option value="COMPLETED">Awaiting Verification</option>
+                    <option value="RESOLVED">Resolved</option>
+                    <option value="REJECTED">Rejected</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Title &amp; Location</th>
+                      <th>Category</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th>Assigned Worker</th>
+                      <th>Expected Completion</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="citizen-complaints-tbody">
+                    <tr><td colspan="8" class="empty-state">Loading your complaints...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: SUBMIT COMPLAINT -->
+          <section class="view-panel" id="view-submit-complaint">
+            <div class="panel" style="max-width:860px;">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Register a New Civic Complaint</h2>
+                  <p class="page-title-sub">Provide accurate location details and optional site photographs so municipal teams can respond rapidly.</p>
+                </div>
+              </div>
+
+              <div id="submit-complaint-alert" style="display:none;"></div>
+
+              <form id="submit-complaint-form">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label" for="c-title">Complaint Title</label>
+                    <input class="form-control" id="c-title" name="title" type="text" required minlength="4" maxlength="160" placeholder="e.g. Leaking municipal water pipeline near Sector 4 bus shelter" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="c-category">Category</label>
+                    <select class="form-control" id="c-category" name="category" required>
+                      <option value="">Select a category</option>
+                      <option value="Water Leakage">Water Leakage</option>
+                      <option value="Drainage Problems">Drainage Problems</option>
+                      <option value="Road Damage">Road Damage</option>
+                      <option value="Garbage Collection">Garbage Collection</option>
+                      <option value="Streetlight Problems">Streetlight Problems</option>
+                      <option value="Public Sanitation">Public Sanitation</option>
+                      <option value="Public Infrastructure">Public Infrastructure</option>
+                      <option value="Other Civic Issues">Other Civic Issues</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="c-date">Submission Date</label>
+                    <input class="form-control mono" id="c-date" type="text" readonly />
+                  </div>
+
+                  <div class="form-group full">
+                    <label class="form-label" for="c-location">Specific Street Address / Landmark</label>
+                    <input class="form-control" id="c-location" name="location" type="text" required maxlength="250" placeholder="Street name, ward number, nearby landmark" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="c-district">District</label>
+                    <input class="form-control" id="c-district" name="district" type="text" required maxlength="100" placeholder="e.g. Central District" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="c-city">City</label>
+                    <input class="form-control" id="c-city" name="city" type="text" required maxlength="100" placeholder="e.g. Pune" />
+                  </div>
+
+                  <div class="form-group full">
+                    <label class="form-label" for="c-description">Detailed Description</label>
+                    <textarea class="form-control" id="c-description" name="description" required minlength="10" maxlength="2500" placeholder="Describe the civic issue, severity, duration, and any safety hazards..."></textarea>
+                  </div>
+
+                  <div class="form-group full">
+                    <label class="form-label" for="c-images">Supporting Photographs (Optional · up to 4 JPEG/PNG/WebP images, max 5 MB each)</label>
+                    <input class="form-control" id="c-images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:8px;">
+                  <button type="submit" class="btn btn-primary" id="c-submit-btn">Submit Complaint</button>
+                  <button type="reset" class="btn btn-outline">Reset Form</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- VIEW 3: TRACK COMPLAINT -->
+          <section class="view-panel" id="view-track-complaint">
+            <div class="panel">
+              <h2 class="panel-title">Track Complaint by ID</h2>
+              <p class="page-title-sub">Enter any of your registered Complaint IDs to inspect the 7-stage visual progress tracker, deadline countdown, and verification report.</p>
+
+              <form id="citizen-track-form" class="filter-bar" style="margin-top:16px;">
+                <input type="text" class="form-control mono" id="citizen-track-input" placeholder="e.g. JS-2026-1001" required />
+                <button type="submit" class="btn btn-navy">Track Complaint</button>
+              </form>
+
+              <div id="citizen-track-error" class="alert alert-error" style="display:none;"></div>
+              <div id="citizen-track-result"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- COMPLAINT DETAILS MODAL -->
+    <div class="modal-backdrop" id="detail-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="panel-title" id="detail-modal-title">Complaint Details</h2>
+          <button type="button" class="modal-close" id="detail-modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="detail-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS DRAWER -->
+    <div class="drawer-backdrop" id="notif-drawer-backdrop">
+      <div class="drawer-panel">
+        <div class="modal-header">
+          <h2 class="panel-title">Notifications</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-ghost btn-sm" id="notif-mark-all-btn">Mark all read</button>
+            <button type="button" class="modal-close" id="notif-close-btn" aria-label="Close notifications">&times;</button>
+          </div>
+        </div>
+        <div class="drawer-body" id="notif-list"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/citizen.js"></script>
+  </body>
+</html>

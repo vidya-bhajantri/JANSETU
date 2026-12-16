@@ -1,0 +1,6 @@
+{
+  "name": "JanSetu",
+  "description": "A Digital Bridge Between Citizens and Authorities — full-stack community complaint management, automatic overdue monitoring, and worker accountability platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

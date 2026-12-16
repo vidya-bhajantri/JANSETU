@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JanSetu — A Digital Bridge Between Citizens and Authorities</title>
+    <meta
+      name="description"
+      content="JanSetu empowers citizens to report public issues and helps authorities ensure transparent, timely and accountable resolution."
+    />
+    <meta property="og:title" content="JanSetu — A Digital Bridge Between Citizens and Authorities" />
+    <meta
+      property="og:description"
+      content="Digital civic grievance management, automatic overdue monitoring, and transparent worker accountability."
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Top Bar Contract: Brand Wordmark | 5 Single-Line Nav Links | Auth Actions -->
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a href="/index.html" class="brand-wordmark">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 18h18" />
+              <path d="M4 18C6.5 10 17.5 10 20 18" />
+              <path d="M8 14v4M12 12v6M16 14v4" />
+            </svg>
+          </span>
+          <span>JanSetu</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions" id="header-auth-actions">
+          <a href="/login.html" class="header-login-link">Login</a>
+          <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <div style="display:flex;gap:10px;padding-top:8px;">
+          <a href="/login.html" class="btn btn-outline btn-sm" style="flex:1;border-bottom:1px solid var(--border-strong);">Login</a>
+          <a href="/register.html" class="btn btn-primary btn-sm" style="flex:1;">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="section-kicker">JanSetu · A Digital Bridge Between Citizens and Authorities</div>
+              <h1 class="hero-title">Your Voice Matters. Your Complaints Deserve Action.</h1>
+              <p class="hero-desc">
+                JanSetu empowers citizens to report public issues and helps authorities ensure transparent,
+                timely and accountable resolution.
+              </p>
+              <div class="hero-cta-row">
+                <a href="/register.html" class="btn btn-primary btn-lg" id="hero-submit-btn">Submit a Complaint</a>
+                <a href="#track-complaint" class="btn btn-outline btn-lg">Track Your Complaint</a>
+              </div>
+              <div class="hero-meta-line">
+                <span>Role-Based Governance</span>
+                <span aria-hidden="true">·</span>
+                <span>Automated UTC Deadline Monitoring</span>
+                <span aria-hidden="true">·</span>
+                <span>Verified Field Resolution</span>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <img src="/assets/hero-civic.svg" alt="JanSetu civic governance bridge connecting citizens, field workers, and municipal authorities" />
+            </div>
+          </div>
+
+          <!-- LIVE PLATFORM STATISTICS STRIP (Below Hero Split) -->
+          <div class="stats-strip" aria-label="Live platform statistics">
+            <div class="stats-strip-cell">
+              <div class="stats-strip-value" id="stat-total">--</div>
+              <div class="stats-strip-label">Total Civic Complaints Logged</div>
+            </div>
+            <div class="stats-strip-cell">
+              <div class="stats-strip-value" id="stat-resolved">--</div>
+              <div class="stats-strip-label">Verified &amp; Resolved Cases</div>
+            </div>
+            <div class="stats-strip-cell">
+              <div class="stats-strip-value" id="stat-workers">--</div>
+              <div class="stats-strip-label">Active Field Workers</div>
+            </div>
+            <div class="stats-strip-cell">
+              <div class="stats-strip-value" id="stat-inprogress">--</div>
+              <div class="stats-strip-label">Assignments Currently Active</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE COMPLAINT TRACKER -->
+      <section class="landing-section" id="track-complaint">
+        <div class="container">
+          <div class="tracker-panel">
+            <div class="section-kicker" style="color:#5EEAD4;">Public Transparency Lookup</div>
+            <h2 style="margin-top:6px;">Track Your Complaint Status</h2>
+            <p style="margin-top:8px;max-width:64ch;">
+              Enter your unique JanSetu Complaint ID (for example <span class="mono">JS-2026-1001</span>,
+              <span class="mono">JS-2026-1002</span>, or <span class="mono">JS-2026-1007</span>) to inspect its
+              current workflow stage, deadline status, and chronological audit trail.
+            </p>
+            <form class="tracker-search-bar" id="public-track-form">
+              <input
+                type="text"
+                id="public-track-input"
+                placeholder="Enter Complaint ID (e.g. JS-2026-1001)"
+                aria-label="Complaint ID"
+                required
+              />
+              <button type="submit" class="btn btn-teal">Track Status</button>
+            </form>
+            <div id="public-track-error" class="alert alert-error" style="display:none;margin-top:16px;max-width:600px;"></div>
+            <div id="public-track-result" class="tracker-result-box" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT JANSETU & OUR MISSION -->
+      <section class="landing-section alt" id="about">
+        <div class="container">
+          <div class="two-col-split">
+            <div class="editorial-list">
+              <div>
+                <div class="section-kicker">About JanSetu</div>
+                <h2 style="margin-top:6px;">Structured Civic Accountability From Report to Verification</h2>
+                <p style="margin-top:12px;color:var(--ink-secondary);">
+                  Public infrastructure complaints often stall between intake desks and field depots. JanSetu
+                  replaces opaque paper registers with a unified digital workflow backed by persistent MongoDB
+                  records, atomic worker acceptance, and automated deadline oversight.
+                </p>
+              </div>
+
+              <div class="editorial-item">
+                <h3>Our Mission</h3>
+                <p>
+                  To give every citizen a clear, verifiable channel to report civic issues while giving municipal
+                  administrators objective data to deploy field crews, monitor completion commitments, and
+                  uphold fair, evidence-based worker accountability.
+                </p>
+              </div>
+
+              <div class="editorial-item">
+                <h3>Fairness Through Evidence-Based Review</h3>
+                <p>
+                  An overdue flag never triggers automatic financial deduction. Instead, JanSetu opens a
+                  structured accountability review where field workers submit explanations and supporting site
+                  evidence before an authorized administrator issues a final recorded decision.
+                </p>
+              </div>
+            </div>
+
+            <div class="media-frame">
+              <img src="/assets/field-inspection.svg" alt="Field assignment atomic acceptance and UTC overdue monitoring protocol" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="landing-section" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">How It Works</div>
+            <h2>Four Accountable Stages From Submission to Resolution</h2>
+            <p>Every transition is permanently timestamped in UTC and visible to the citizen who filed the complaint.</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-index">01</span>
+              <h3>Citizen Submits Issue</h3>
+              <p>Register the complaint with exact location, category, detailed description, and supporting site photographs to receive a unique Tracking ID.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-index">02</span>
+              <h3>Admin Reviews &amp; Assigns</h3>
+              <p>Municipal administrators validate the report, set urgency priority (Low to Urgent), and dispatch an active field worker.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-index">03</span>
+              <h3>Worker Accepts &amp; Executes</h3>
+              <p>The assigned worker atomically accepts the task, commits to an expected completion deadline, logs progress photos, and stays monitored by the UTC cron engine.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-index">04</span>
+              <h3>Verification &amp; Closure</h3>
+              <p>After the worker submits completion photos and a resolution report, an administrator verifies the quality before marking the complaint Resolved.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES / 8 COMPLAINT CATEGORIES -->
+      <section class="landing-section alt" id="services">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">Civic Services Covered</div>
+            <h2>Eight Municipal Grievance Categories</h2>
+            <p>Submit structured complaints directly to the responsible municipal engineering and sanitation departments.</p>
+          </div>
+
+          <div class="categories-grid">
+            <div class="category-tile">
+              <span class="category-num">01</span>
+              <h3>Water Leakage</h3>
+              <p>Burst supply pipelines, leaking street valves, low pressure zones, and potable water contamination.</p>
+            </div>
+            <div class="category-tile">
+              <span class="category-num">02</span>
+              <h3>Drainage Problems</h3>
+              <p>Blocked stormwater culverts, overflowing sewer manholes, and persistent neighborhood waterlogging.</p>
+            </div>
+            <div class="category-tile">
+              <span class="category-num">03</span>
+              <h3>Road Damage</h3>
+              <p>Arterial potholes, collapsed pavement shoulders, damaged speed breakers, and faded crossing markings.</p>
+            </div>
+            <div class="category-tile">
+              <span class="category-num">04</span>
+              <h3>Garbage Collection</h3>
+              <p>Missed doorstep waste pickup, overflowing community bins, and unauthorized roadside dumping.</p>
+            </div>
+            <div class="category-tile">
+              <span class="category-num">05</span>
+              <h3>Streetlight Problems</h3>
+              <p>Non-functional LED poles, tripped feeder pillars, flickering highway lights, and exposed wiring.</p>
+            </div>
+            <div class="category-tile">
+              <span class="category-num">06</span>
+              <h3>Public Sanitation</h3>
+              <p>Public restroom maintenance, community water stations, and ward-level hygiene clearance.</p>
+            </div>
+            <div class="category-tile">
+              <span class="category-num">07</span>
+              <h3>Public Infrastructure</h3>
+              <p>Footpath slabs, bridge guardrails, bus shelters, municipal parks, and civic building repairs.</p>
+            </div>
+            <div class="category-tile">
+              <span class="category-num">08</span>
+              <h3>Other Civic Issues</h3>
+              <p>Fallen avenue branches, obstructed emergency bays, and general neighborhood safety hazards.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE JANSETU -->
+      <section class="landing-section">
+        <div class="container">
+          <div class="two-col-split">
+            <div class="media-frame">
+              <img src="/assets/resolved-avenue.svg" alt="Two-stage complaint resolution verification workflow" />
+            </div>
+
+            <div class="editorial-list">
+              <div>
+                <div class="section-kicker">Why Choose JanSetu</div>
+                <h2 style="margin-top:6px;">Engineered for Real Municipal Accountability</h2>
+              </div>
+
+              <div class="editorial-item">
+                <h3>01. Continuous Background Overdue Detection</h3>
+                <p>A dedicated Node.js cron service monitors active UTC deadlines every minute—even when no user is logged in—and recovers pending cases across server restarts.</p>
+              </div>
+              <div class="editorial-item">
+                <h3>02. Atomic Single-Worker Ownership</h3>
+                <p>Database-level atomic acceptance locks each assignment to the first accepting field worker, eliminating conflicting updates and unclear responsibility.</p>
+              </div>
+              <div class="editorial-item">
+                <h3>03. Transparent Worker Accountability System</h3>
+                <p>Overdue assignments generate a single deduplicated accountability review case where workers explain constraints and administrators record audited decisions.</p>
+              </div>
+              <div class="editorial-item">
+                <h3>04. Mandatory Two-Stage Resolution Verification</h3>
+                <p>Field workers cannot unilaterally close complaints. Every completion report and site photograph requires administrative verification before final Resolved status.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="landing-section alt" id="contact">
+        <div class="container">
+          <div class="contact-grid">
+            <div>
+              <div class="section-kicker">Civic Helpdesk</div>
+              <h2 style="margin-top:6px;">Contact Municipal Support</h2>
+              <p style="margin-top:12px;color:var(--ink-secondary);">
+                Have questions about ward jurisdiction, bulk civic reporting, or field worker onboarding?
+                Send a message directly to the JanSetu administrative desk.
+              </p>
+
+              <div class="contact-detail-list">
+                <div class="contact-detail-row">
+                  <div class="contact-detail-label">Civic Governance Desk</div>
+                  <div class="contact-detail-value">Municipal Grievance Cell, Civic Centre, Block A</div>
+                </div>
+                <div class="contact-detail-row">
+                  <div class="contact-detail-label">Citizen Helpline</div>
+                  <div class="contact-detail-value mono">1800-233-5267 · Mon–Sat, 08:00–20:00 IST</div>
+                </div>
+                <div class="contact-detail-row">
+                  <div class="contact-detail-label">Official Support Email</div>
+                  <div class="contact-detail-value">helpdesk@jansetu.gov.local</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-bottom:0;">
+              <h3 style="margin-bottom:16px;">Send an Inquiry</h3>
+              <div id="contact-feedback" style="display:none;"></div>
+              <form id="contact-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="contact-name">Full Name</label>
+                    <input class="form-control" id="contact-name" name="name" type="text" required minlength="2" placeholder="Your full name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="contact-email">Email Address</label>
+                    <input class="form-control" id="contact-email" name="email" type="email" required placeholder="you@example.com" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-subject">Subject</label>
+                  <input class="form-control" id="contact-subject" name="subject" type="text" required minlength="3" placeholder="Ward inquiry or portal assistance" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-message">Message</label>
+                  <textarea class="form-control" id="contact-message" name="message" required minlength="10" placeholder="Describe how our helpdesk can assist you..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-navy" id="contact-submit-btn">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- QUIET FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-wordmark" style="color:var(--white);margin-bottom:12px;">
+              <span class="brand-emblem" style="background:var(--blue);" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 18h18" />
+                  <path d="M4 18C6.5 10 17.5 10 20 18" />
+                  <path d="M8 14v4M12 12v6M16 14v4" />
+                </svg>
+              </span>
+              <span>JanSetu</span>
+            </div>
+            <p style="font-size:0.875rem;max-width:34ch;">
+              A Digital Bridge Between Citizens and Authorities. Built for transparent civic grievance
+              resolution and deadline-audited field operations.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-heading">Platform</div>
+            <ul class="footer-links">
+              <li><a href="#about">About JanSetu</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#services">Civic Categories</a></li>
+              <li><a href="#track-complaint">Track Complaint</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">Portals</div>
+            <ul class="footer-links">
+              <li><a href="/register.html">Citizen Registration</a></li>
+              <li><a href="/login.html">Citizen Login</a></li>
+              <li><a href="/login.html">Administrator Portal</a></li>
+              <li><a href="/login.html">Field Worker Portal</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">Governance</div>
+            <ul class="footer-links">
+              <li><a href="#contact">Civic Helpdesk</a></li>
+              <li><a href="/login.html">Accountability Review</a></li>
+              <li><a href="/api/health" target="_blank" rel="noopener noreferrer">API Status</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 JanSetu Civic Grievance Management Platform. Community Project Edition.</span>
+          <span>MongoDB · Express.js · Node-Cron UTC Monitoring</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/landing.js"></script>
+  </body>
+</html>
