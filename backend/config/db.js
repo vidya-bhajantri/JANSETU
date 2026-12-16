@@ -8,12 +8,14 @@ const __dirname = path.dirname(__filename);
 
 let memoryServer = null;
 let connectionMode = 'uninitialized';
+let fallbackNotice = null;
 
 export function getDatabaseInfo() {
   return {
     mode: connectionMode,
     readyState: mongoose.connection.readyState,
     dbName: mongoose.connection.name || 'jansetu',
+    ...(fallbackNotice ? { fallbackNotice } : {}),
   };
 }
 
@@ -25,12 +27,24 @@ export async function connectDB() {
   const configuredUri = (process.env.MONGODB_URI || '').trim();
 
   if (configuredUri) {
-    await mongoose.connect(configuredUri, {
-      serverSelectionTimeoutMS: 8000,
-    });
-    connectionMode = 'external-mongodb';
-    console.log('[JanSetu DB] Connected to MongoDB via MONGODB_URI');
-    return mongoose.connection;
+    try {
+      await mongoose.connect(configuredUri, {
+        serverSelectionTimeoutMS: 5000,
+        connectTimeoutMS: 5000,
+      });
+      connectionMode = 'external-mongodb';
+      fallbackNotice = null;
+      console.log('[JanSetu DB] Connected to MongoDB via MONGODB_URI');
+      return mongoose.connection;
+    } catch (err) {
+      console.warn(
+        '[JanSetu DB] Could not reach external MONGODB_URI (check Atlas Network Access IP whitelist, e.g. 0.0.0.0/0 for cloud hosts). Falling back to local embedded MongoDB:',
+        err.message
+      );
+      fallbackNotice =
+        'External MONGODB_URI was unreachable (Atlas IP whitelist or network restriction); running on local embedded MongoDB.';
+      await mongoose.disconnect().catch(() => {});
+    }
   }
 
   const { MongoMemoryServer } = await import('mongodb-memory-server');
